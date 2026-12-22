@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADDONIX — Minecraft Bedrock Addons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=ADLaM+Display&family=Abhaya+Libre:wght@500;600;800&family=Agu+Display&family=Baloo+Thambi+2:wght@400;500;600;700&family=Inria+Serif:wght@400;700&family=Inter:wght@400;500;600;700&family=Jersey+15&family=Jomhuria&family=Keania+One&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animation #6: Interactive Void Particles & Glitch Canvas Engine -->
+  <canvas id="void-canvas" aria-hidden="true"></canvas>
+
+  <!-- Animation #4: Multi-Layer Scroll Parallax Depth Planes -->
+  <div id="parallax-layers" aria-hidden="true">
+    <div class="parallax-plane parallax-grid" data-depth="0.14"></div>
+    <div class="parallax-plane parallax-orb orb-a" data-depth="0.28"></div>
+    <div class="parallax-plane parallax-orb orb-b" data-depth="0.42"></div>
+    <div class="parallax-plane parallax-vignette"></div>
+  </div>
+
+  <!-- Animation #6 (part 2): Subtle CRT / VHS scanline film -->
+  <div class="scanlines-overlay" aria-hidden="true"></div>
+
+  <!-- Animation #3: Fallback Circular Theme Wipe Overlay -->
+  <div id="theme-wipe-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Figma Floating Scrollbar Indicator -->
+  <div id="figma-scrollbar" aria-hidden="true">
+    <div id="figma-scroll-thumb"></div>
+  </div>
+
+  <!-- Persistent Top Header (matches Figma Desktop - 1 & Desktop - 12) -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#home" class="brand-link" data-nav="home" aria-label="ADDONIX Home">
+          <span class="brand-noise-wrap">
+            <img src="assets/header-noise.png" alt="" class="brand-noise" />
+          </span>
+          <span class="brand-wordmark glitch-text" data-text="ADDONIX">ADDONIX</span>
+        </a>
+      </div>
+
+      <div class="header-actions">
+        <!-- Theme Toggle Button (triggers Animation #3: circular wipe) -->
+        <button
+          id="theme-toggle"
+          class="icon-btn theme-toggle magnetic"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          title="Switch Black / White Theme"
+        >
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- FX Panel Toggle -->
+        <button
+          id="fx-toggle"
+          class="fx-pill-btn magnetic"
+          type="button"
+          aria-label="Open 6 animations showcase"
+          title="6 Complex Animations"
+        >
+          <span class="fx-dot"></span>
+          <span>FX 6</span>
+        </button>
+
+        <!-- Chat Icon from Figma -->
+        <a href="#chat" class="icon-btn chat-nav-btn magnetic" data-nav="chat" aria-label="Open community chats" title="Community Chat">
+          <img src="assets/chat-icon.svg" alt="Chat" class="header-chat-svg" />
+          <span class="header-unread-badge">67</span>
+        </a>
+
+        <!-- User Avatar from Figma -->
+        <button id="profile-btn" class="avatar-btn magnetic" type="button" aria-label="Open menu">
+          <img src="assets/user-avatar.png" alt="User avatar" class="header-avatar" />
+          <span class="avatar-status-dot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Burger Navigation Drawer -->
+  <aside id="nav-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span class="drawer-brand glitch-text" data-text="ADDONIX">ADDONIX</span>
+        <button class="drawer-close magnetic" type="button" data-close-drawer aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="#home" class="drawer-link" data-nav="home" data-close-drawer>
+          <span>Home</span><small>Desktop</small>
+        </a>
+        <a href="#mod/null-glitch" class="drawer-link" data-nav="mod" data-close-drawer>
+          <span>Null Glitch</span><small>ARG | Horror</small>
+        </a>
+        <a href="#mod/echoes" class="drawer-link" data-nav="mod" data-close-drawer>
+          <span>Echoes of the abandoned</span><small>Popular</small>
+        </a>
+        <a href="#mod/project-sommium" class="drawer-link" data-nav="mod" data-close-drawer>
+          <span>Project_Sommium.jar</span><small>Latest</small>
+        </a>
+        <a href="#chat" class="drawer-link" data-nav="chat" data-close-drawer>
+          <span>Chats</span><small>3 active</small>
+        </a>
+        <a href="#chat/null-glitch" class="drawer-link" data-nav="chat-room" data-close-drawer>
+          <span>Null Glitch Community</span><small>Online 88</small>
+        </a>
+        <a href="#download/null-glitch" class="drawer-link" data-nav="download" data-close-drawer>
+          <span>Download Page</span><small>Preview</small>
+        </a>
+      </nav>
+      <div class="drawer-footer">
+        <button id="drawer-theme-btn" class="drawer-theme-btn magnetic" type="button">
+          Switch to Light / Dark Theme
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 6 Animations Inspector / Trigger Drawer -->
+  <aside id="fx-drawer" class="fx-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-fx></div>
+    <div class="fx-panel">
+      <div class="drawer-head">
+        <div>
+          <h2 class="fx-title">6 Complex Animations</h2>
+          <p class="fx-sub">Click any effect to trigger & preview live</p>
+        </div>
+        <button class="drawer-close magnetic" type="button" data-close-fx aria-label="Close FX panel">&times;</button>
+      </div>
+      <div class="fx-list">
+        <button class="fx-item" data-fx="glitch">
+          <span class="fx-num">01</span>
+          <div>
+            <strong>Chromatic RGB Glitch Burst</strong>
+            <span>Multi-slice clip-path + cyan/magenta offset</span>
+          </div>
+        </button>
+        <button class="fx-item" data-fx="tilt">
+          <span class="fx-num">02</span>
+          <div>
+            <strong>3D Perspective Tilt & Glare</strong>
+            <span>Spring-tracked pointer rotation + Z-depth layers</span>
+          </div>
+        </button>
+        <button class="fx-item" data-fx="theme">
+          <span class="fx-num">03</span>
+          <div>
+            <strong>Circular Theme Wipe Transition</strong>
+            <span>Expanding radial clip-path from toggle origin</span>
+          </div>
+        </button>
+        <button class="fx-item" data-fx="parallax">
+          <span class="fx-num">04</span>
+          <div>
+            <strong>Scroll Parallax & Curtain Reveal</strong>
+            <span>RAF-interpolated depth planes & staggered masks</span>
+          </div>
+        </button>
+        <button class="fx-item" data-fx="magnetic">
+          <span class="fx-num">05</span>
+          <div>
+            <strong>Magnetic Physics & Particle Burst</strong>
+            <span>Cursor-attracting CTAs with glitch shockwaves</span>
+          </div>
+        </button>
+        <button class="fx-item" data-fx="void">
+          <span class="fx-num">06</span>
+          <div>
+            <strong>Void Pixel Canvas & VHS Scanlines</strong>
+            <span>Interactive dust field & CRT pulse distortion</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main SPA Root -->
+  <main id="app-root" class="app-root"></main>
+
+  <!-- Particle Burst Layer (for Animation #5) -->
+  <div id="burst-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
