@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-view="desktop">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,6 +35,25 @@
     <div id="figma-scroll-thumb"></div>
   </div>
 
+  <!-- Floating Switcher Bar (minimal pill outside mobile column) -->
+  <div id="floating-view-bar" class="floating-view-bar" aria-hidden="true">
+    <span class="floating-view-label">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+      </svg>
+      <span>Мобільна (460px)</span>
+    </span>
+    <button id="exit-mobile-btn" class="floating-view-btn magnetic" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+      <span>На ПК</span>
+    </button>
+  </div>
+
   <!-- Persistent Top Header (matches Figma Desktop - 1 & Desktop - 12) -->
   <header id="site-header" class="site-header">
     <div class="header-inner">
@@ -48,6 +67,29 @@
       </div>
 
       <div class="header-actions">
+        <!-- Desktop / Phone View Mode Switcher -->
+        <button
+          id="view-mode-toggle"
+          class="icon-btn view-mode-toggle magnetic"
+          type="button"
+          aria-label="Перемкнути на телефонну або ПК версію"
+          title="Телефонна / ПК версія"
+        >
+          <span class="view-icon view-icon-phone" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </span>
+          <span class="view-icon view-icon-desktop" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </span>
+        </button>
+
         <!-- Theme Toggle Button (triggers Animation #3: circular wipe) -->
         <button
           id="theme-toggle"
@@ -128,6 +170,9 @@
         </a>
       </nav>
       <div class="drawer-footer">
+        <button id="drawer-view-btn" class="drawer-view-btn magnetic" type="button">
+          Перемкнути: Телефон / ПК
+        </button>
         <button id="drawer-theme-btn" class="drawer-theme-btn magnetic" type="button">
           Switch to Light / Dark Theme
         </button>

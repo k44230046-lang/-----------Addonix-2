@@ -1948,6 +1948,27 @@ html[data-theme="light"] .chat-menu-lines img {
   font-size: 1.1rem;
 }
 
+.drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-view-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(182, 166, 210, 0.55);
+  background: rgba(113, 90, 153, 0.28);
+  color: var(--fg);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.drawer-view-btn:hover {
+  background: rgba(113, 90, 153, 0.5);
+}
+
 .drawer-theme-btn {
   width: 100%;
   padding: 14px;
@@ -2161,5 +2182,522 @@ html[data-theme="light"] .chat-menu-lines img {
   }
   #figma-scrollbar {
     display: none;
+  }
+}
+
+/* =====================================================================
+   Interactive Desktop / Mobile Version Switcher (Figma-faithful proportions)
+   ===================================================================== */
+.view-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s var(--ease-spring), opacity 0.28s ease;
+}
+html[data-view="desktop"] .view-icon-phone { opacity: 1; transform: scale(1) rotate(0deg); }
+html[data-view="desktop"] .view-icon-desktop { opacity: 0; transform: scale(0.45) rotate(-35deg); }
+html[data-view="mobile"] .view-icon-phone { opacity: 0; transform: scale(0.45) rotate(35deg); }
+html[data-view="mobile"] .view-icon-desktop { opacity: 1; transform: scale(1) rotate(0deg); }
+
+.floating-view-bar {
+  display: none;
+}
+
+/* Minimal floating switcher pill outside the centered mobile column */
+html[data-view="mobile"] .floating-view-bar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 14, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+}
+.floating-view-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+.floating-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.floating-view-btn:hover {
+  background: #d8d4e8;
+}
+
+/* Clean centered Figma-style mobile canvas — NO fake phone bezel/notch */
+html[data-view="mobile"] {
+  --header-h: 64px;
+  background: #121215;
+}
+html[data-view="mobile"][data-theme="light"] {
+  background: #e9e9ee;
+}
+
+html[data-view="mobile"] body {
+  width: 460px;
+  max-width: 100vw;
+  min-height: 100vh;
+  margin: 0 auto;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 60px rgba(0, 0, 0, 0.55);
+  overflow-x: hidden;
+  position: relative;
+}
+html[data-view="mobile"][data-theme="light"] body {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 0 50px rgba(0, 0, 0, 0.12);
+}
+
+/* Header scaled proportionally to Figma Desktop - 1 / 12 */
+html[data-view="mobile"] .site-header {
+  top: 0;
+  height: var(--header-h);
+}
+html[data-view="mobile"] .header-inner {
+  padding: 0 14px;
+  gap: 10px;
+}
+html[data-view="mobile"] .brand-link {
+  gap: 10px;
+}
+html[data-view="mobile"] .brand-noise-wrap {
+  width: 40px;
+  height: 40px;
+}
+html[data-view="mobile"] .brand-wordmark {
+  font-size: 1.55rem;
+}
+html[data-view="mobile"] .header-actions {
+  gap: 7px;
+}
+html[data-view="mobile"] .icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+html[data-view="mobile"] .icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+html[data-view="mobile"] .header-chat-svg {
+  width: 22px;
+  height: 17px;
+}
+html[data-view="mobile"] .header-unread-badge {
+  min-width: 16px;
+  height: 14px;
+  font-size: 9px;
+  top: -4px;
+  right: -4px;
+}
+html[data-view="mobile"] .fx-pill-btn {
+  display: none;
+}
+html[data-view="mobile"] .avatar-btn {
+  width: 38px;
+  height: 38px;
+}
+html[data-view="mobile"] .avatar-status-dot {
+  width: 9px;
+  height: 9px;
+}
+
+/* Keep the iconic Figma vertical rounded scrollbar scaled nicely */
+html[data-view="mobile"] #figma-scrollbar {
+  display: block;
+  width: 8px;
+  right: calc(max(0px, (100vw - 460px) / 2) + 4px);
+  top: calc(var(--header-h) + 12px);
+  bottom: 12px;
+  padding: 2px;
+}
+html[data-view="mobile"] #figma-scroll-thumb {
+  height: 32px;
+}
+
+/* Home Layout — exact Figma horizontal cards scaled cleanly to 460px */
+html[data-view="mobile"] .home-container,
+html[data-view="mobile"] .mod-page,
+html[data-view="mobile"] .chat-list-page,
+html[data-view="mobile"] .room-page {
+  padding: 22px 18px 64px 12px;
+}
+html[data-view="mobile"] .search-row,
+html[data-view="mobile"] .chat-list-header {
+  gap: 10px;
+}
+html[data-view="mobile"] .burger-btn {
+  width: 38px;
+  height: 38px;
+}
+html[data-view="mobile"] .burger-icon {
+  width: 34px;
+  height: 34px;
+}
+html[data-view="mobile"] .search-box {
+  height: 42px;
+  padding: 0 12px 0 14px;
+  border-radius: 12px;
+}
+html[data-view="mobile"] .search-input {
+  font-size: 0.96rem;
+  min-width: 0;
+}
+html[data-view="mobile"] .search-icon {
+  width: 18px;
+  height: 16px;
+}
+
+html[data-view="mobile"] .hero-title-wrap {
+  margin: 26px auto 20px;
+}
+html[data-view="mobile"] .hero-title {
+  font-size: 1.9rem;
+}
+
+html[data-view="mobile"] .section-block {
+  margin-top: 32px;
+}
+html[data-view="mobile"] .section-header {
+  margin-bottom: 12px;
+}
+html[data-view="mobile"] .section-title {
+  font-size: 1.95rem;
+}
+html[data-view="mobile"] .view-all-btn {
+  height: 28px;
+  min-width: 82px;
+  padding: 0 14px;
+  font-size: 1.05rem;
+}
+
+/* Slider + HORIZONTAL Figma Addon Card scaled cleanly */
+html[data-view="mobile"] .slider-shell {
+  gap: 5px;
+}
+html[data-view="mobile"] .slider-arrow {
+  width: 18px;
+  height: 24px;
+}
+html[data-view="mobile"] .slider-arrow img {
+  width: 14px;
+  height: 16px;
+}
+html[data-view="mobile"] .slider-track {
+  min-height: 0;
+}
+html[data-view="mobile"] .addon-card {
+  grid-template-columns: 44% 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 176px;
+  padding: 12px 13px 12px 12px;
+  border-radius: 12px;
+}
+html[data-view="mobile"] .addon-card-media {
+  height: 152px;
+  border-radius: 8px;
+}
+html[data-view="mobile"] .addon-card-body {
+  height: 100%;
+  padding: 2px 0;
+  justify-content: space-between;
+}
+html[data-view="mobile"] .addon-card-title {
+  font-size: 1.15rem;
+  line-height: 1.02;
+}
+html[data-view="mobile"] .addon-card-desc {
+  margin: 6px 0 4px;
+  font-size: 0.72rem;
+  line-height: 1.24;
+}
+html[data-view="mobile"] .addon-card-author {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+}
+html[data-view="mobile"] .download-btn {
+  height: 30px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+}
+html[data-view="mobile"] .slider-dots {
+  margin-top: 10px;
+  gap: 6px;
+}
+html[data-view="mobile"] .slider-dot {
+  width: 16px;
+  height: 4px;
+}
+html[data-view="mobile"] .slider-dot.is-active {
+  width: 30px;
+}
+
+html[data-view="mobile"] .catalog-panel {
+  padding: 16px;
+  margin-top: 26px;
+}
+html[data-view="mobile"] .catalog-grid,
+html[data-view="mobile"] .search-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+html[data-view="mobile"] .mini-card img {
+  height: 100px;
+}
+html[data-view="mobile"] .mini-card-body {
+  padding: 10px;
+  gap: 4px;
+}
+html[data-view="mobile"] .mini-card-body h4 {
+  font-size: 1.1rem;
+}
+html[data-view="mobile"] .mini-card-body p {
+  font-size: 0.76rem;
+}
+
+/* Mod Detail scaled proportionally to Figma Desktop - 2 / 4 */
+html[data-view="mobile"] .mod-title {
+  font-size: 1.25rem;
+  margin: 6px 0 14px;
+}
+html[data-view="mobile"] .mod-banner-wrap {
+  height: 165px;
+  border-radius: 8px;
+}
+html[data-view="mobile"] .mod-tagline {
+  font-size: 0.96rem;
+  margin: 12px 0 16px;
+}
+html[data-view="mobile"] .mod-meta-bar {
+  padding: 12px;
+  margin-bottom: 24px;
+  gap: 10px;
+}
+html[data-view="mobile"] .mod-tag {
+  font-size: 0.88rem;
+  padding: 4px 10px;
+}
+html[data-view="mobile"] .mod-meta-bar .download-btn {
+  max-width: 160px;
+  height: 36px;
+  font-size: 0.85rem;
+}
+html[data-view="mobile"] .mod-lore {
+  font-size: 0.95rem;
+  line-height: 1.44;
+}
+html[data-view="mobile"] .comments-section {
+  margin-top: 38px;
+  padding-top: 22px;
+}
+html[data-view="mobile"] .comments-heading {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+html[data-view="mobile"] .comment-composer {
+  gap: 10px;
+  margin-bottom: 22px;
+}
+html[data-view="mobile"] .comment-avatar {
+  width: 44px;
+  height: 44px;
+}
+html[data-view="mobile"] .comment-input-wrap {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+html[data-view="mobile"] .comment-input {
+  font-size: 0.9rem;
+  min-width: 0;
+}
+html[data-view="mobile"] .comment-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+html[data-view="mobile"] .comment-send-btn img {
+  width: 20px;
+  height: 20px;
+}
+html[data-view="mobile"] .comment-card {
+  padding: 14px;
+  gap: 12px;
+}
+html[data-view="mobile"] .comment-author {
+  font-size: 1rem;
+}
+html[data-view="mobile"] .comment-time {
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+html[data-view="mobile"] .comment-text {
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+html[data-view="mobile"] .answer-btn {
+  font-size: 0.85rem;
+  gap: 8px;
+}
+html[data-view="mobile"] .answer-btn img {
+  width: 24px;
+  height: 18px;
+}
+
+/* Download Page scaled proportionally to Figma 83:2 / 95:152 */
+html[data-view="mobile"] .download-page {
+  min-height: calc(100vh - var(--header-h));
+  padding: 36px 20px;
+}
+html[data-view="mobile"] .download-logo {
+  font-size: 2.3rem;
+}
+html[data-view="mobile"] .download-status {
+  font-size: 1.65rem;
+}
+html[data-view="mobile"] .download-sub {
+  font-size: 1.05rem;
+}
+
+/* Chat List & Community Room scaled proportionally to Figma 76:266 / 76:267 */
+html[data-view="mobile"] .chat-list-avatar-wrap {
+  width: 46px;
+  height: 46px;
+}
+html[data-view="mobile"] .chat-menu-lines {
+  width: 32px;
+  height: 26px;
+}
+html[data-view="mobile"] .chat-row {
+  padding: 12px 14px;
+  gap: 12px;
+  border-radius: 14px;
+}
+html[data-view="mobile"] .chat-row-avatar {
+  width: 48px;
+  height: 45px;
+}
+html[data-view="mobile"] .chat-row-name {
+  font-size: 1rem;
+}
+html[data-view="mobile"] .chat-row-online-text {
+  font-size: 0.85rem;
+}
+html[data-view="mobile"] .chat-row-preview {
+  font-size: 0.88rem;
+}
+html[data-view="mobile"] .room-head {
+  grid-template-columns: 38px 1fr 38px;
+  margin-bottom: 14px;
+}
+html[data-view="mobile"] .room-back-btn {
+  width: 34px;
+  height: 34px;
+}
+html[data-view="mobile"] .room-back-btn img {
+  width: 18px;
+  height: 24px;
+}
+html[data-view="mobile"] .room-title {
+  font-size: 1.15rem;
+}
+html[data-view="mobile"] .room-online {
+  font-size: 0.95rem;
+}
+html[data-view="mobile"] .room-card {
+  height: calc(100vh - 200px);
+  min-height: 460px;
+  border-radius: 14px;
+}
+html[data-view="mobile"] .new-messages-pill {
+  top: 10px;
+  right: 10px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+}
+html[data-view="mobile"] .new-messages-pill img {
+  width: 20px;
+  height: 20px;
+}
+html[data-view="mobile"] .room-messages {
+  padding: 54px 12px 18px;
+  gap: 20px;
+}
+html[data-view="mobile"] .msg-item {
+  gap: 10px;
+}
+html[data-view="mobile"] .msg-avatar {
+  width: 44px;
+  height: 44px;
+}
+html[data-view="mobile"] .msg-author {
+  font-size: 0.98rem;
+  margin-bottom: 3px;
+}
+html[data-view="mobile"] .msg-reply-quote {
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+}
+html[data-view="mobile"] .msg-text {
+  font-size: 0.9rem;
+}
+html[data-view="mobile"] .msg-media-img {
+  width: 180px;
+  border-radius: 22px;
+}
+html[data-view="mobile"] .room-composer {
+  padding: 10px;
+  gap: 8px;
+}
+html[data-view="mobile"] .composer-icon-btn {
+  display: none;
+}
+html[data-view="mobile"] .room-input {
+  height: 38px;
+  font-size: 0.9rem;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+html[data-view="mobile"] .room-send-btn {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.86rem;
+  border-radius: 12px;
+}
+
+@media (max-width: 500px) {
+  html[data-view="mobile"] body {
+    width: 100%;
+    box-shadow: none;
+  }
+  html[data-view="mobile"] #figma-scrollbar {
+    right: 3px;
+  }
+  html[data-view="mobile"] .floating-view-bar {
+    bottom: 12px;
+    right: 50%;
+    transform: translateX(50%);
   }
 }

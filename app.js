@@ -6,11 +6,13 @@
 
   const DATA = window.ADDONIX_DATA;
   const STORAGE_THEME = 'addonix_theme_v1';
+  const STORAGE_VIEW = 'addonix_view_mode_v1';
   const STORAGE_COMMENTS = 'addonix_comments_v1';
   const STORAGE_CHAT = 'addonix_chat_v1';
 
   const state = {
     theme: localStorage.getItem(STORAGE_THEME) || 'dark',
+    viewMode: localStorage.getItem(STORAGE_VIEW) || 'desktop',
     sliders: {
       hero: 0,
       popular: 1, // Echoes of the abandoned first (matching Figma)
@@ -1311,8 +1313,46 @@
     }
   });
 
+  /* ===================================================================
+     Desktop / Mobile Version Switcher (Figma-faithful proportions)
+     =================================================================== */
+  function applyViewMode(nextMode, silent = false) {
+    state.viewMode = nextMode === 'mobile' ? 'mobile' : 'desktop';
+    document.documentElement.setAttribute('data-view', state.viewMode);
+    localStorage.setItem(STORAGE_VIEW, state.viewMode);
+    const bar = document.getElementById('floating-view-bar');
+    if (bar) bar.setAttribute('aria-hidden', state.viewMode === 'mobile' ? 'false' : 'true');
+    const drawerBtn = document.getElementById('drawer-view-btn');
+    if (drawerBtn) {
+      drawerBtn.textContent =
+        state.viewMode === 'mobile' ? 'Перемкнути на ПК версію' : 'Перемкнути на мобільну версію';
+    }
+    if (!silent) {
+      triggerGlitchBurst();
+      showToast(
+        state.viewMode === 'mobile'
+          ? 'Мобільна версія у стилі Figma (460px)'
+          : 'Версія для ПК увімкнена'
+      );
+    }
+  }
+
+  function toggleViewMode(event) {
+    const next = state.viewMode === 'mobile' ? 'desktop' : 'mobile';
+    if (event && event.clientX && event.clientY) {
+      spawnParticleBurst(event.clientX, event.clientY);
+    }
+    applyViewMode(next, false);
+  }
+
   // Static Header Bindings
   document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('view-mode-toggle')?.addEventListener('click', toggleViewMode);
+  document.getElementById('exit-mobile-btn')?.addEventListener('click', toggleViewMode);
+  document.getElementById('drawer-view-btn')?.addEventListener('click', e => {
+    closeDrawer('nav-drawer');
+    toggleViewMode(e);
+  });
   document.getElementById('drawer-theme-btn')?.addEventListener('click', e => {
     closeDrawer('nav-drawer');
     toggleTheme(e);
@@ -1320,6 +1360,7 @@
 
   // Initialize
   document.documentElement.setAttribute('data-theme', state.theme);
+  applyViewMode(state.viewMode, true);
   window.addEventListener('hashchange', render);
   initVoidCanvas();
   bindMagnetic(document);
